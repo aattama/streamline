@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user-specific settings and profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique ID of the user." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "photoURL": { "type": "string", "format": "uri", "description": "The user's profile photo URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." }
+      },
+      "required": ["uid", "email"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Represents a single task in a workflow.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the task." },
+        "title": { "type": "string", "description": "The title of the task." },
+        "description": { "type": "string", "description": "A detailed description of the task." },
+        "status": { "type": "string", "enum": ["todo", "in-progress", "done"], "description": "The current status of the task." },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"], "description": "The priority level." },
+        "ownerId": { "type": "string", "description": "The UID of the user who owns this task." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the task was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the task was last updated." }
+      },
+      "required": ["title", "status", "ownerId"]
+    },
+    "Workflow": {
+      "title": "Workflow",
+      "description": "A collection of tasks organized into a workflow.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the workflow." },
+        "name": { "type": "string", "description": "The name of the workflow." },
+        "ownerId": { "type": "string", "description": "The UID of the user who owns this workflow." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the workflow was created." }
+      },
+      "required": ["name", "ownerId"]
+    },
+    "Agenda": {
+      "title": "Agenda",
+      "description": "A strategic agenda for an organization.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the agenda." },
+        "title": { "type": "string", "description": "The title of the agenda." },
+        "description": { "type": "string", "description": "A detailed description of the agenda." },
+        "ownerId": { "type": "string", "description": "The UID of the user who created this agenda." },
+        "status": { "type": "string", "enum": ["planning", "active", "completed"], "description": "The current status of the agenda." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the agenda was created." }
+      },
+      "required": ["title", "ownerId", "status"]
+    },
+    "AgendaTask": {
+      "title": "Agenda Task",
+      "description": "A specific task within an agenda.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the task." },
+        "agendaId": { "type": "string", "description": "The ID of the parent agenda." },
+        "title": { "type": "string", "description": "The title of the task." },
+        "completed": { "type": "boolean", "description": "Whether the task is completed." },
+        "ownerId": { "type": "string", "description": "The UID of the user who created this task." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the task was created." }
+      },
+      "required": ["agendaId", "title", "completed", "ownerId"]
+    },
+    "KnowledgeArticle": {
+      "title": "Knowledge Article",
+      "description": "A manual documentation article for the organization.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the article." },
+        "title": { "type": "string", "description": "The title of the article." },
+        "content": { "type": "string", "description": "The markdown content of the article." },
+        "category": { "type": "string", "description": "The category/tag of the article." },
+        "authorId": { "type": "string", "description": "The UID of the author." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the article was created." }
+      },
+      "required": ["title", "content", "category", "authorId"]
+    },
+    "ResourceLink": {
+      "title": "Resource Link",
+      "description": "A shared external link or resource.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the resource." },
+        "title": { "type": "string", "description": "The title of the resource." },
+        "url": { "type": "string", "format": "uri", "description": "The URL of the resource." },
+        "description": { "type": "string", "description": "A brief description of the resource." },
+        "category": { "type": "string", "description": "The category/tag of the resource." },
+        "authorId": { "type": "string", "description": "The UID of the author." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the resource was created." }
+      },
+      "required": ["title", "url", "category", "authorId"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Individual task documents."
+    },
+    "/workflows/{workflowId}": {
+      "schema": "Workflow",
+      "description": "Workflow collection."
+    },
+    "/agendas/{agendaId}": {
+      "schema": "Agenda",
+      "description": "Strategic agendas."
+    },
+    "/agendaTasks/{taskId}": {
+      "schema": "AgendaTask",
+      "description": "Tasks associated with agendas."
+    },
+    "/knowledgeArticles/{articleId}": {
+      "schema": "KnowledgeArticle",
+      "description": "Organization wiki articles."
+    },
+    "/resourceLinks/{linkId}": {
+      "schema": "ResourceLink",
+      "description": "Shared organization resources."
+    }
+  }
+}
